@@ -79,7 +79,7 @@ class ParquetTableProvider(TableProvider):
         """
         await self._storage.set(f"{table_name}.parquet", df.to_parquet())
 
-    async def has_dataframe(self, table_name: str) -> bool:
+    async def has(self, table_name: str) -> bool:
         """Check if a table exists in storage.
 
         Args
@@ -94,8 +94,8 @@ class ParquetTableProvider(TableProvider):
         """
         return await self._storage.has(f"{table_name}.parquet")
 
-    def find_tables(self) -> list[str]:
-        """Find all table names in storage.
+    def list(self) -> list[str]:
+        """List all table names in storage.
 
         Returns
         -------

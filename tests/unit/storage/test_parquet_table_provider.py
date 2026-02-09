@@ -77,14 +77,14 @@ class TestParquetTableProvider(unittest.IsolatedAsyncioTestCase):
 
         pd.testing.assert_frame_equal(loaded_df, df)
 
-    async def test_has_dataframe(self):
+    async def test_has(self):
         df = pd.DataFrame({"a": [1, 2, 3]})
 
         # Table doesn't exist yet
-        assert not await self.table_provider.has_dataframe("test_table")
+        assert not await self.table_provider.has("test_table")
 
         # Write the table
         await self.table_provider.write_dataframe("test_table", df)
 
         # Now it exists
-        assert await self.table_provider.has_dataframe("test_table")
+        assert await self.table_provider.has("test_table")
